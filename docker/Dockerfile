@@ -3,7 +3,7 @@
 # Build:  docker build -t computor-agent -f docker/Dockerfile .
 # Run:    see docker-compose.yml / start.sh (recommended)
 
-FROM python:3.11-slim-bookworm@sha256:a36c24f9cbdf4fd0f52d67f0823eeac19c2028c637cecc392d97f980d4fec56b
+FROM python:3.15-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c
 
 LABEL maintainer="Computor Team"
 LABEL description="Computor Agent - AI tutor for educational platforms"
