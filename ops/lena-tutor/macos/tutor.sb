@@ -9,6 +9,9 @@
 (deny file-write*)
 (allow file-write* (literal "/dev/null") (literal "/private/var/run/mDNSResponder")
     (subpath (param "LOG_DIR")))
+; Lena's own course-content cache (tutor.context.cache_dir): /tmp/computor-agent is created 0700
+; by the root-run tutor agents on this Mac, so Lena cannot read it (2026-12-03).
+(allow file-write* (subpath "/private/var/db/computor-lena-cache"))
 (deny process-fork)
 (deny process-exec)
 (allow process-exec (literal (param "PYTHON_EXECUTABLE")))

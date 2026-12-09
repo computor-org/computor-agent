@@ -18,6 +18,8 @@ source_root=$(cd "$(dirname "$0")/../../.." && pwd)
 assets="$source_root/ops/lena-tutor/macos"
 runtime=/Library/Computor/LenaTutor
 logs=/private/var/log/computor-lena-tutor  # resolved path; the sandbox matches real paths
+# tutor.context.cache_dir in tutor.yaml; tutor.sb allows writes here.
+cache=/private/var/db/computor-lena-cache
 account=_computor_lena
 token_file=${1:?Usage: install.sh BACKEND_TOKEN_FILE LLM_KEY_FILE}
 llm_key_file=${2:?Usage: install.sh BACKEND_TOKEN_FILE LLM_KEY_FILE}
@@ -49,6 +51,7 @@ dscl . -read "/Users/$account" NFSHomeDirectory | grep -q '/var/empty$'
 
 install -d -o root -g wheel -m 0755 "$runtime"
 install -d -o "$account" -g wheel -m 0700 "$logs"
+install -d -o "$account" -g wheel -m 0700 "$cache"
 install -m 0644 "$assets/tutor.sb" "$assets/tutor.yaml" "$runtime/"
 install -m 0644 "$source_root/ops/public-luna/macos/probe.py" "$runtime/probe.py"
 install -m 0755 "$assets/run.sh" "$runtime/run.sh"
