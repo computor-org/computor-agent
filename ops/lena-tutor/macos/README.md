@@ -9,13 +9,18 @@ isolation:
   `com.apple/computor-lena` allows only computor.at (`195.201.17.41:443`) and
   Slopgate (`10.77.0.20:8090`);
 - a native sandbox that denies listeners, child processes and file writes
-  except the log directory `/var/log/computor-lena-tutor` (0700);
+  except the log directory `/var/log/computor-lena-tutor` and the
+  course-content cache `/private/var/db/computor-lena-cache` (both 0700). The
+  default cache `/tmp/computor-agent` is shared with other agents on the Mac
+  and can belong to root;
 - no tools or code execution, no HTTP dashboard, `--log-llm-content` off;
   the periodic LLM probe is off too (`--llm-probe-interval 0`): it only feeds
   the dashboard and calls `GET /models`, which `public_luna` refuses;
   the log holds ids, sizes and timings, not message text;
 - `tutor.yaml` turns off AI notes, student notes, staff comments in the
   prompt, reference comparison and figure review.
+- `tutor.yaml` allows 4096 response tokens. The model's reasoning counts
+  against that limit, and the default 1000 often ran out before the answer.
 
 The tutor reads the thread, the assignment description, the learner's latest
 submission and its test results through the backend API, with the

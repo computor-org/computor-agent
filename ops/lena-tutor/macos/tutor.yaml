@@ -25,7 +25,14 @@ tutor:
     student_notes_enabled: false
     include_reference_comparison: false
     include_artifact_content: false
+    # Own cache: /tmp/computor-agent is created 0700 by root-run agents on this Mac (2026-12-03).
+    cache_dir: /private/var/db/computor-lena-cache
   notes:
     enabled: false
   figure_review:
     enabled: false
+  strategies:
+    # Reasoning tokens count against this limit. The default 1000 ran out
+    # while the model was still thinking, so Lena sent the fallback (2026-12-09).
+    fallback:
+      max_response_tokens: 4096
